@@ -1,0 +1,21 @@
+@import '@fontsource/barlow-condensed/latin-800.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+.markers{position:absolute;inset:0;pointer-events:none;overflow:hidden}.world-tag{position:absolute;left:0;top:0;padding:1px 5px;background:#142821;color:white;border-bottom:3px solid;font:bold 10px monospace;letter-spacing:.06em;white-space:nowrap}
+/* A tag speaks up only for the next playable action: the potato is yours, then a press connects now. */
+.world-tag[data-call="yours"],.world-tag[data-call="serve"]{font-size:12px;padding:2px 7px;color:#fff6d8}.world-tag[data-call="safe"]{color:#9ce9cc}.world-tag[data-call="now"]{font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;padding:3px 10px 2px;background:#ffd60a;color:#142821;border-bottom-color:#142821!important;z-index:2}
+.world-tag[data-me="true"]{outline:2px solid #fff6d8;outline-offset:1px}
+/* Call-outs float over the thing they describe, so the eye never leaves the rally. */
+.world-pop{position:absolute;left:0;top:0;padding:2px 8px 1px;font:800 20px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.03em;white-space:nowrap;background:#142821;color:#fff6d8;border-bottom:3px solid #e1ed67;z-index:1}
+.world-pop[data-kind="loss"]{background:#ff3b1f;color:#fff;border-bottom-color:#142821;font-size:26px}.world-pop[data-kind="whack"]{background:#ffd60a;color:#142821;border-bottom-color:#142821}.world-pop[data-kind="good"]{color:#bff3df;border-bottom-color:#bff3df}.world-pop[data-kind="ruling"]{font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;color:#eff77b}.world-pop[data-kind="win"]{background:#e1ed67;color:#142821;border-bottom-color:#142821;font-size:28px}
+.world-tag[hidden],.world-pop[hidden]{display:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#172a23;color:#fff8d9;font-family:"IBM Plex Mono",monospace;-webkit-text-size-adjust:100%}#field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.bench{position:absolute;top:20px;left:20px;background:#192e29;padding:18px;box-shadow:5px 5px #e6ef5e}.bench h1{font:800 38px/1 "Barlow Condensed",sans-serif;margin:8px 0}.bench small,.bench span{color:#e8f970}.bench p,.bench a,.bench button{font:12px "IBM Plex Mono",monospace}.bench a{color:white}#fault{position:fixed;left:10%;right:10%;bottom:8%;background:#4a201b;border:2px solid #fbcf51;padding:20px;z-index:99}
+/* Thumb controls. The stick floats to wherever the left thumb lands. */
+.touchpad{position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;z-index:3}.touchpad[hidden]{display:none}
+.stickzone{position:absolute;left:0;bottom:0;width:46%;height:66%;pointer-events:auto;touch-action:none}
+.stickbase{position:absolute;left:calc(26px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;border:2px solid #f7efd2aa;background:#12251f73}
+.stickknob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#e5f369d9;border:2px solid #12251f}
+.tbtn{position:absolute;pointer-events:auto;touch-action:none;display:grid;place-items:center;border-radius:50%;border:3px solid #12251f;color:#12251f;font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em}.tbtn[data-on="true"]{transform:scale(.93);filter:brightness(1.18)}
+.tswing{right:calc(22px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));width:98px;height:98px;font-size:23px;background:#ffd60ae6}
+.tbunt{right:calc(132px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:68px;height:68px;background:#bff3dfe6}
+.tdash{right:calc(34px + env(safe-area-inset-right));bottom:calc(134px + env(safe-area-inset-bottom));width:68px;height:68px;background:#f7efd2e6}
+.tspecial{right:calc(118px + env(safe-area-inset-right));bottom:calc(102px + env(safe-area-inset-bottom));width:62px;height:62px;font-size:12px;background:#ff9873e6}

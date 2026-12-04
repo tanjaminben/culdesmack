@@ -1,0 +1,37 @@
+{
+  "games": 16,
+  "primaryRallies": 259,
+  "early": 4,
+  "earlyUnder3s": 0,
+  "earlyByKind": {
+    "casserole": 2,
+    "russet": 1,
+    "tank": 1
+  },
+  "fastStockLosses": 0,
+  "fromFullToOutUnder2s": 0,
+  "shortestMatchSeconds": 119.26666666666118,
+  "shortestMatchHits": 162,
+  "activeFrames": 66479,
+  "overlapFrames": 0,
+  "overlappingSwingFrames": 11,
+  "attemptPairs": 0,
+  "routed": [
+    403,
+    259,
+    320,
+    310
+  ],
+  "placements": 216,
+  "contacts": [
+    891,
+    581,
+    687,
+    817
+  ],
+  "cpuNextCPU": 715,
+  "cpuNextHuman": 439,
+  "visits": 902,
+  "bankFramesOutside": 0,
+  "peakGap": 8.26666666666677
+}

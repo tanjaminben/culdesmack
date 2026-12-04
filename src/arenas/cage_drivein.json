@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cage_drivein",
+  "name": "Drive-In Theater Lot",
+  "mode": "cage",
+  "theme": "drivein",
+  "bounds": {
+    "width": 32,
+    "length": 26,
+    "fenceHeight": 2.15
+  },
+  "spawns": [
+    {
+      "pos": [
+        0,
+        0,
+        7.5
+      ],
+      "yaw": 3.141592653589793
+    }
+  ],
+  "props": [
+    {
+      "prefab": "projection",
+      "pos": [
+        -5.3,
+        3.5,
+        -11.06
+      ],
+      "destructible": true,
+      "fineValue": 240,
+      "motion": 1
+    },
+    {
+      "prefab": "wagon",
+      "pos": [
+        -4,
+        0,
+        -5
+      ],
+      "destructible": true,
+      "fineValue": 1450,
+      "motion": 2
+    },
+    {
+      "prefab": "projection",
+      "pos": [
+        0,
+        5.4,
+        -11.06
+      ],
+      "destructible": true,
+      "fineValue": 240,
+      "motion": 1
+    },
+    {
+      "prefab": "projection",
+      "pos": [
+        4.8,
+        4.2,
+        -11.06
+      ],
+      "destructible": true,
+      "fineValue": 240,
+      "motion": 2
+    },
+    {
+      "prefab": "wagon",
+      "pos": [
+        8,
+        0,
+        -1
+      ],
+      "destructible": true,
+      "fineValue": 1450,
+      "motion": 1
+    }
+  ],
+  "hazards": [
+    {
+      "type": "MACHINES",
+      "pos": [
+        0,
+        0,
+        -8
+      ],
+      "radius": 2
+    }
+  ],
+  "modeConfig": {
+    "emitters": [
+      [
+        -6,
+        1.6,
+        -7
+      ],
+      [
+        0,
+        1.55,
+        -10
+      ],
+      [
+        6,
+        1.65,
+        -7
+      ]
+    ],
+    "targetPaths": [
+      [
+        -5.3,
+        -11.06
+      ],
+      [
+        -4,
+        -5
+      ],
+      [
+        0,
+        -11.06
+      ],
+      [
+        4.8,
+        -11.06
+      ],
+      [
+        8,
+        -1
+      ]
+    ],
+    "timeBonus": [
+      2,
+      3,
+      5,
+      3,
+      2
+    ],
+    "pitchInterval": 2.45
+  }
+}

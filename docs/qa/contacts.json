@@ -1,0 +1,97 @@
+{
+  "ordinary": {
+    "position": [
+      -6,
+      4.818866666666667
+    ],
+    "target": [
+      -6,
+      3.05
+    ],
+    "facing": 3.141592653589793,
+    "elapsed": 0.08333333333333333,
+    "stock": 3,
+    "stun": 0,
+    "protectedFor": 0,
+    "sparks": 5,
+    "stars": false,
+    "powered": false,
+    "returns": 0,
+    "contacts": [
+      "Tap"
+    ]
+  },
+  "boosted": {
+    "position": [
+      -3.101866666666666,
+      4.818866666666667
+    ],
+    "target": [
+      -0.7000000000000002,
+      4.455
+    ],
+    "facing": 1.5707963267948966,
+    "elapsed": 0.6500000000000004,
+    "stock": 3,
+    "stun": 0.35000000000000003,
+    "protectedFor": 2.8500000000000005,
+    "sparks": 8,
+    "stars": true,
+    "powered": true,
+    "returns": 0,
+    "contacts": [
+      "Tap",
+      "Big Swing"
+    ]
+  },
+  "repeat": {
+    "position": [
+      -3.101866666666666,
+      4.818866666666667
+    ],
+    "target": [
+      -0.7000000000000002,
+      4.455
+    ],
+    "facing": 1.5707963267948966,
+    "elapsed": 1.1500000000000008,
+    "stock": 3,
+    "stun": 0,
+    "protectedFor": 2.3500000000000023,
+    "sparks": 5,
+    "stars": false,
+    "powered": true,
+    "returns": 0,
+    "contacts": [
+      "Tap",
+      "Big Swing",
+      "Tap"
+    ]
+  },
+  "reset": {
+    "position": [
+      -3.101866666666666,
+      4.818866666666667
+    ],
+    "target": [
+      -0.7000000000000002,
+      4.455
+    ],
+    "facing": 1.5707963267948966,
+    "elapsed": 3.7166666666666583,
+    "stock": 3,
+    "stun": 0.38333333333333336,
+    "protectedFor": 2.8833333333333337,
+    "sparks": 8,
+    "stars": true,
+    "powered": true,
+    "returns": 0,
+    "contacts": [
+      "Tap",
+      "Big Swing",
+      "Tap",
+      "Big Swing"
+    ]
+  },
+  "errors": []
+}

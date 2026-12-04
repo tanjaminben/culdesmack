@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cage_mall",
+  "name": "Strip Mall Parking Lot",
+  "mode": "cage",
+  "theme": "mall",
+  "bounds": {
+    "width": 32,
+    "length": 26,
+    "fenceHeight": 2.15
+  },
+  "spawns": [
+    {
+      "pos": [
+        0,
+        0,
+        7.5
+      ],
+      "yaw": 3.141592653589793
+    }
+  ],
+  "props": [
+    {
+      "prefab": "target",
+      "pos": [
+        -8,
+        0,
+        -1
+      ],
+      "destructible": true,
+      "fineValue": 240,
+      "motion": 1
+    },
+    {
+      "prefab": "cart",
+      "pos": [
+        -4,
+        0,
+        -5
+      ],
+      "destructible": true,
+      "fineValue": 240,
+      "motion": 2
+    },
+    {
+      "prefab": "tube_man",
+      "pos": [
+        0,
+        0,
+        -8
+      ],
+      "destructible": true,
+      "fineValue": 240,
+      "motion": 1
+    },
+    {
+      "prefab": "target",
+      "pos": [
+        4,
+        0,
+        -4
+      ],
+      "destructible": true,
+      "fineValue": 240,
+      "motion": 2
+    },
+    {
+      "prefab": "cart",
+      "pos": [
+        8,
+        0,
+        -1
+      ],
+      "destructible": true,
+      "fineValue": 240,
+      "motion": 1
+    }
+  ],
+  "hazards": [
+    {
+      "type": "MACHINES",
+      "pos": [
+        0,
+        0,
+        -8
+      ],
+      "radius": 2
+    }
+  ],
+  "modeConfig": {
+    "emitters": [
+      [
+        -6,
+        1.6,
+        -7
+      ],
+      [
+        0,
+        1.55,
+        -10
+      ],
+      [
+        6,
+        1.65,
+        -7
+      ]
+    ],
+    "targetPaths": [
+      [
+        -8,
+        -1
+      ],
+      [
+        -4,
+        -5
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        4,
+        -4
+      ],
+      [
+        8,
+        -1
+      ]
+    ],
+    "timeBonus": [
+      2,
+      3,
+      5,
+      3,
+      2
+    ],
+    "pitchInterval": 2.45
+  }
+}

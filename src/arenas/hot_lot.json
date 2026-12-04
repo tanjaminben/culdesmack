@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hot_lot",
+  "name": "Under-Construction Lot",
+  "mode": "hot",
+  "theme": "lot",
+  "bounds": {
+    "width": 32,
+    "length": 26,
+    "fenceHeight": 2.15
+  },
+  "spawns": [
+    {
+      "pos": [
+        -6,
+        0,
+        5
+      ],
+      "yaw": 2.48
+    },
+    {
+      "pos": [
+        6,
+        0,
+        -5
+      ],
+      "yaw": -0.72
+    },
+    {
+      "pos": [
+        6,
+        0,
+        5
+      ],
+      "yaw": -2.48
+    },
+    {
+      "pos": [
+        -6,
+        0,
+        -5
+      ],
+      "yaw": 0.72
+    }
+  ],
+  "props": [
+    {
+      "prefab": "frame",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "ramp",
+      "pos": [
+        -10,
+        0,
+        4
+      ],
+      "destructible": false,
+      "fineValue": 240
+    },
+    {
+      "prefab": "frame",
+      "pos": [
+        10,
+        0,
+        -3
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "mixer",
+      "pos": [
+        9,
+        0,
+        7
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "ramp",
+      "pos": [
+        -10,
+        0,
+        -7
+      ],
+      "destructible": false,
+      "fineValue": 240
+    },
+    {
+      "prefab": "frame",
+      "pos": [
+        0,
+        0,
+        -9
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "frame",
+      "pos": [
+        -4,
+        0,
+        9
+      ],
+      "destructible": true,
+      "fineValue": 240
+    }
+  ],
+  "hazards": [
+    {
+      "type": "FRAMING",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": 3
+    }
+  ],
+  "modeConfig": {
+    "payloadPool": [
+      "russet",
+      "soda",
+      "pot",
+      "tank",
+      "casserole"
+    ],
+    "defaultFuseSec": 7.5
+  }
+}

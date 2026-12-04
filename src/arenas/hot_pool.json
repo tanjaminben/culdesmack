@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hot_pool",
+  "name": "The Hendersons’ Pool Deck",
+  "mode": "hot",
+  "theme": "pool",
+  "bounds": {
+    "width": 32,
+    "length": 26,
+    "fenceHeight": 2.15
+  },
+  "spawns": [
+    {
+      "pos": [
+        -6,
+        0,
+        5
+      ],
+      "yaw": 2.48
+    },
+    {
+      "pos": [
+        6,
+        0,
+        -5
+      ],
+      "yaw": -0.72
+    },
+    {
+      "pos": [
+        6,
+        0,
+        5
+      ],
+      "yaw": -2.48
+    },
+    {
+      "pos": [
+        -6,
+        0,
+        -5
+      ],
+      "yaw": 0.72
+    }
+  ],
+  "props": [
+    {
+      "prefab": "pool",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "destructible": true,
+      "fineValue": 640
+    },
+    {
+      "prefab": "chair",
+      "pos": [
+        -10,
+        0,
+        4
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "chair",
+      "pos": [
+        10,
+        0,
+        -3
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "umbrella",
+      "pos": [
+        9,
+        0,
+        7
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "slide",
+      "pos": [
+        -10,
+        0,
+        -7
+      ],
+      "destructible": false,
+      "fineValue": 240
+    },
+    {
+      "prefab": "grill",
+      "pos": [
+        0,
+        0,
+        -9
+      ],
+      "destructible": true,
+      "fineValue": 460,
+      "chainExplosion": true
+    }
+  ],
+  "hazards": [
+    {
+      "type": "SPLASH",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": 2.6,
+      "slowFactor": 0.65
+    }
+  ],
+  "modeConfig": {
+    "payloadPool": [
+      "russet",
+      "soda",
+      "pot",
+      "tank",
+      "casserole"
+    ],
+    "defaultFuseSec": 7.5
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0",
+  "id": "launch_parade",
+  "name": "Main Street Parade Strip",
+  "mode": "launch",
+  "theme": "parade",
+  "bounds": {
+    "width": 32,
+    "length": 26,
+    "fenceHeight": 2.15
+  },
+  "spawns": [
+    {
+      "pos": [
+        0,
+        0,
+        6
+      ],
+      "yaw": 3.141592653589793
+    }
+  ],
+  "props": [
+    {
+      "prefab": "tube_man",
+      "pos": [
+        0,
+        0,
+        -35
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "truck",
+      "pos": [
+        -3,
+        0,
+        -70
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "fountain",
+      "pos": [
+        3,
+        0,
+        -105
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "grill",
+      "pos": [
+        0,
+        0,
+        -140
+      ],
+      "destructible": true,
+      "fineValue": 460,
+      "chainExplosion": true
+    },
+    {
+      "prefab": "tube_man",
+      "pos": [
+        4,
+        0,
+        -175
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "truck",
+      "pos": [
+        -2,
+        0,
+        -210
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "fountain",
+      "pos": [
+        1,
+        0,
+        -245
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "grill",
+      "pos": [
+        0,
+        0,
+        -280
+      ],
+      "destructible": true,
+      "fineValue": 460,
+      "chainExplosion": true
+    },
+    {
+      "prefab": "tube_man",
+      "pos": [
+        0,
+        0,
+        -315
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "truck",
+      "pos": [
+        -3,
+        0,
+        -350
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "fountain",
+      "pos": [
+        3,
+        0,
+        -385
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "grill",
+      "pos": [
+        0,
+        0,
+        -420
+      ],
+      "destructible": true,
+      "fineValue": 460,
+      "chainExplosion": true
+    },
+    {
+      "prefab": "tube_man",
+      "pos": [
+        4,
+        0,
+        -455
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "truck",
+      "pos": [
+        -2,
+        0,
+        -490
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "fountain",
+      "pos": [
+        1,
+        0,
+        -525
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "grill",
+      "pos": [
+        0,
+        0,
+        -560
+      ],
+      "destructible": true,
+      "fineValue": 460,
+      "chainExplosion": true
+    }
+  ],
+  "hazards": [
+    {
+      "type": "PARADE",
+      "pos": [
+        0,
+        0,
+        -30
+      ],
+      "radius": 7
+    }
+  ],
+  "modeConfig": {
+    "chunkWeights": [
+      "tube_man",
+      "truck",
+      "fountain",
+      "grill"
+    ],
+    "windBands": [
+      0.35,
+      1.1,
+      -0.72,
+      0.45
+    ],
+    "hazardSpacing": 35,
+    "upgradeShop": [
+      [
+        "Extra Foil Layers",
+        120
+      ],
+      [
+        "Overclocked Microwave Fuse",
+        180
+      ],
+      [
+        "Rocket-Fizz Core",
+        260
+      ],
+      [
+        "Aero-Butter Coating",
+        210
+      ]
+    ],
+    "defaultFuseSec": 33
+  }
+}

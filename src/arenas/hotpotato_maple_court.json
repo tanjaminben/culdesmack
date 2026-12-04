@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hotpotato_maple_court",
+  "name": "Maple Court Cul-de-Sac",
+  "mode": "hot",
+  "theme": "maple",
+  "bounds": {
+    "width": 33,
+    "length": 33,
+    "radius": 16.5,
+    "fenceHeight": 0
+  },
+  "spawns": [
+    {
+      "pos": [
+        -6,
+        0,
+        5
+      ],
+      "yaw": 2.48
+    },
+    {
+      "pos": [
+        6,
+        0,
+        -5
+      ],
+      "yaw": -0.72
+    },
+    {
+      "pos": [
+        6,
+        0,
+        5
+      ],
+      "yaw": -2.48
+    },
+    {
+      "pos": [
+        -6,
+        0,
+        -5
+      ],
+      "yaw": 0.72
+    }
+  ],
+  "props": [
+    {
+      "prefab": "wagon",
+      "pos": [
+        -11,
+        0,
+        -5
+      ],
+      "destructible": true,
+      "fineValue": 1250,
+      "bounceForce": 15
+    },
+    {
+      "prefab": "wagon",
+      "pos": [
+        11,
+        0,
+        5
+      ],
+      "yaw": 2.73,
+      "destructible": true,
+      "fineValue": 1200,
+      "bounceForce": 15
+    },
+    {
+      "prefab": "grill",
+      "pos": [
+        -11,
+        0,
+        8
+      ],
+      "destructible": true,
+      "fineValue": 380,
+      "chainExplosion": true
+    },
+    {
+      "prefab": "gazebo",
+      "pos": [
+        5.7,
+        0,
+        -14.7
+      ],
+      "destructible": true,
+      "fineValue": 1800
+    },
+    {
+      "prefab": "chair",
+      "pos": [
+        -8,
+        0,
+        10
+      ],
+      "destructible": true,
+      "fineValue": 65
+    },
+    {
+      "prefab": "mailbox",
+      "pos": [
+        5,
+        0,
+        10
+      ],
+      "destructible": true,
+      "fineValue": 185
+    },
+    {
+      "prefab": "hydrant",
+      "pos": [
+        -4.5,
+        0,
+        -11.5
+      ],
+      "destructible": true,
+      "fineValue": 500
+    }
+  ],
+  "hazards": [
+    {
+      "type": "SPRINKLER",
+      "pos": [
+        13.6,
+        0,
+        -3.6
+      ],
+      "radius": 4.5,
+      "slowFactor": 0.65
+    }
+  ],
+  "modeConfig": {
+    "payloadPool": [
+      "russet",
+      "soda",
+      "russet",
+      "pot",
+      "tank",
+      "casserole"
+    ],
+    "defaultFuseSec": 7.5
+  }
+}

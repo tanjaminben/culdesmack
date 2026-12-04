@@ -1,0 +1,110 @@
+{
+  "lesson": true,
+  "persistedBindings": "KeyP",
+  "arenas": 16,
+  "musicSignalPeaks": {
+    "menu": 0.17665910720825195,
+    "hot": 0.1966180056333542,
+    "curfew": 0.11200679838657379,
+    "launch": 0.05724279209971428,
+    "yard": 0.20875535905361176,
+    "cage": 0.17496110498905182
+  },
+  "materialsAtOpening": {
+    "hotpotato_maple_court": 21,
+    "hot_pool": 27,
+    "hot_deck": 25,
+    "hot_lot": 26,
+    "hot_tennis": 26,
+    "hot_night": 26,
+    "launch_oak": 24,
+    "launch_golf": 24,
+    "launch_parade": 24,
+    "yard_hedges": 25,
+    "yard_outlet": 25,
+    "yard_trailer": 25,
+    "yard_country": 25,
+    "cage_mall": 19,
+    "cage_diamond": 20,
+    "cage_drivein": 21
+  },
+  "launch": {
+    "finished": true,
+    "winner": 0,
+    "yards": 4390,
+    "boosts": 4,
+    "damage": 8515,
+    "score": 37380850,
+    "bounty": 1218,
+    "seed": 2013
+  },
+  "purchase": 120,
+  "cage": {
+    "finished": true,
+    "winner": 0,
+    "score": 24480,
+    "combo": 14,
+    "time": -0.01666666666620271,
+    "garage": 3,
+    "seed": 2014
+  },
+  "yard": [
+    {
+      "tier": 3,
+      "finished": true,
+      "winner": 0,
+      "time": 71.4333333333361,
+      "remaining": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seed": 2015
+    },
+    {
+      "tier": 4,
+      "finished": true,
+      "winner": 0,
+      "time": 40.36666666667119,
+      "remaining": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seed": 2019
+    }
+  ],
+  "season": {
+    "blocks": 10,
+    "winners": [
+      1,
+      3,
+      1,
+      1,
+      1,
+      3,
+      3,
+      1,
+      3,
+      0
+    ],
+    "trophies": 1
+  },
+  "fourControllers": [
+    5.071733333333334,
+    -5.133333333333334,
+    3.76,
+    -3.76
+  ],
+  "splitPerformance": {
+    "medianMs": 8.299999997019768,
+    "p95Ms": 11.100000008940697,
+    "materials": 29,
+    "drawCallsLastView": 86,
+    "trianglesLastView": 104698
+  },
+  "padRebind": true,
+  "errors": []
+}

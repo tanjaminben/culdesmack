@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hot_night",
+  "name": "Nighttime Block Party",
+  "mode": "hot",
+  "theme": "night",
+  "bounds": {
+    "width": 32,
+    "length": 26,
+    "fenceHeight": 2.15
+  },
+  "spawns": [
+    {
+      "pos": [
+        -6,
+        0,
+        5
+      ],
+      "yaw": 2.48
+    },
+    {
+      "pos": [
+        6,
+        0,
+        -5
+      ],
+      "yaw": -0.72
+    },
+    {
+      "pos": [
+        6,
+        0,
+        5
+      ],
+      "yaw": -2.48
+    },
+    {
+      "pos": [
+        -6,
+        0,
+        -5
+      ],
+      "yaw": 0.72
+    }
+  ],
+  "props": [
+    {
+      "prefab": "torch",
+      "pos": [
+        7,
+        0,
+        3
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "torch",
+      "pos": [
+        -6,
+        0,
+        -4
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "grill",
+      "pos": [
+        -9,
+        0,
+        7
+      ],
+      "destructible": true,
+      "fineValue": 460,
+      "chainExplosion": true
+    },
+    {
+      "prefab": "gazebo",
+      "pos": [
+        10,
+        0,
+        -7
+      ],
+      "destructible": true,
+      "fineValue": 1800
+    },
+    {
+      "prefab": "umbrella",
+      "pos": [
+        0,
+        0,
+        8
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "torch",
+      "pos": [
+        0,
+        0,
+        -8
+      ],
+      "destructible": true,
+      "fineValue": 240
+    }
+  ],
+  "hazards": [
+    {
+      "type": "TORCH",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": 3
+    }
+  ],
+  "modeConfig": {
+    "payloadPool": [
+      "russet",
+      "soda",
+      "pot",
+      "tank",
+      "casserole"
+    ],
+    "defaultFuseSec": 7.5
+  }
+}

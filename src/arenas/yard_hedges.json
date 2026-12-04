@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.0",
+  "id": "yard_hedges",
+  "name": "Hedge Maze Acres",
+  "mode": "yard",
+  "theme": "hedges",
+  "bounds": {
+    "width": 36,
+    "length": 30,
+    "fenceHeight": 2.15
+  },
+  "spawns": [
+    {
+      "pos": [
+        -6,
+        0,
+        5
+      ],
+      "yaw": 2.48
+    },
+    {
+      "pos": [
+        6,
+        0,
+        -5
+      ],
+      "yaw": -0.72
+    },
+    {
+      "pos": [
+        6,
+        0,
+        5
+      ],
+      "yaw": -2.48
+    },
+    {
+      "pos": [
+        -6,
+        0,
+        -5
+      ],
+      "yaw": 0.72
+    }
+  ],
+  "props": [
+    {
+      "prefab": "flamingo",
+      "pos": [
+        -4,
+        0,
+        8
+      ],
+      "destructible": true,
+      "fineValue": 85,
+      "yard": 0
+    },
+    {
+      "prefab": "hydrangea",
+      "pos": [
+        -8,
+        0,
+        4
+      ],
+      "destructible": true,
+      "fineValue": 180,
+      "yard": 0
+    },
+    {
+      "prefab": "gazebo",
+      "pos": [
+        -13,
+        0,
+        10
+      ],
+      "destructible": true,
+      "fineValue": 1800,
+      "yard": 0
+    },
+    {
+      "prefab": "pool",
+      "pos": [
+        -13,
+        0,
+        4
+      ],
+      "destructible": true,
+      "fineValue": 640,
+      "yard": 0
+    },
+    {
+      "prefab": "mower",
+      "pos": [
+        -6,
+        0,
+        12
+      ],
+      "destructible": true,
+      "fineValue": 950,
+      "yard": 0
+    },
+    {
+      "prefab": "hedge",
+      "pos": [
+        -2,
+        0,
+        3
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "flamingo",
+      "pos": [
+        4,
+        0,
+        -8
+      ],
+      "destructible": true,
+      "fineValue": 85,
+      "yard": 1
+    },
+    {
+      "prefab": "hydrangea",
+      "pos": [
+        8,
+        0,
+        -4
+      ],
+      "destructible": true,
+      "fineValue": 180,
+      "yard": 1
+    },
+    {
+      "prefab": "gazebo",
+      "pos": [
+        13,
+        0,
+        -10
+      ],
+      "destructible": true,
+      "fineValue": 1800,
+      "yard": 1
+    },
+    {
+      "prefab": "pool",
+      "pos": [
+        13,
+        0,
+        -4
+      ],
+      "destructible": true,
+      "fineValue": 640,
+      "yard": 1
+    },
+    {
+      "prefab": "mower",
+      "pos": [
+        6,
+        0,
+        -12
+      ],
+      "destructible": true,
+      "fineValue": 950,
+      "yard": 1
+    },
+    {
+      "prefab": "hedge",
+      "pos": [
+        2,
+        0,
+        -3
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "flamingo",
+      "pos": [
+        4,
+        0,
+        8
+      ],
+      "destructible": true,
+      "fineValue": 85,
+      "yard": 2
+    },
+    {
+      "prefab": "hydrangea",
+      "pos": [
+        8,
+        0,
+        4
+      ],
+      "destructible": true,
+      "fineValue": 180,
+      "yard": 2
+    },
+    {
+      "prefab": "gazebo",
+      "pos": [
+        13,
+        0,
+        10
+      ],
+      "destructible": true,
+      "fineValue": 1800,
+      "yard": 2
+    },
+    {
+      "prefab": "pool",
+      "pos": [
+        13,
+        0,
+        4
+      ],
+      "destructible": true,
+      "fineValue": 640,
+      "yard": 2
+    },
+    {
+      "prefab": "mower",
+      "pos": [
+        6,
+        0,
+        12
+      ],
+      "destructible": true,
+      "fineValue": 950,
+      "yard": 2
+    },
+    {
+      "prefab": "hedge",
+      "pos": [
+        2,
+        0,
+        3
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "flamingo",
+      "pos": [
+        -4,
+        0,
+        -8
+      ],
+      "destructible": true,
+      "fineValue": 85,
+      "yard": 3
+    },
+    {
+      "prefab": "hydrangea",
+      "pos": [
+        -8,
+        0,
+        -4
+      ],
+      "destructible": true,
+      "fineValue": 180,
+      "yard": 3
+    },
+    {
+      "prefab": "gazebo",
+      "pos": [
+        -13,
+        0,
+        -10
+      ],
+      "destructible": true,
+      "fineValue": 1800,
+      "yard": 3
+    },
+    {
+      "prefab": "pool",
+      "pos": [
+        -13,
+        0,
+        -4
+      ],
+      "destructible": true,
+      "fineValue": 640,
+      "yard": 3
+    },
+    {
+      "prefab": "mower",
+      "pos": [
+        -6,
+        0,
+        -12
+      ],
+      "destructible": true,
+      "fineValue": 950,
+      "yard": 3
+    },
+    {
+      "prefab": "hedge",
+      "pos": [
+        -2,
+        0,
+        -3
+      ],
+      "destructible": true,
+      "fineValue": 240
+    }
+  ],
+  "hazards": [
+    {
+      "type": "HEDGES",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": 3
+    }
+  ],
+  "modeConfig": {
+    "payloadPool": [
+      "russet",
+      "soda",
+      "pot",
+      "tank",
+      "casserole"
+    ],
+    "defaultFuseSec": 7.5,
+    "quadrants": [
+      [
+        -16,
+        0,
+        0,
+        13
+      ],
+      [
+        0,
+        16,
+        -13,
+        0
+      ],
+      [
+        0,
+        16,
+        0,
+        13
+      ],
+      [
+        -16,
+        0,
+        -13,
+        0
+      ]
+    ],
+    "prizedAssets": [
+      "flamingo",
+      "hydrangea",
+      "gazebo",
+      "pool",
+      "mower"
+    ],
+    "droneInterval": 3.65,
+    "powerups": [
+      "Sprinkler Deluge",
+      "Jumbo Spud",
+      "Double Fuse",
+      "Leaf-Blower Hurricane"
+    ]
+  }
+}

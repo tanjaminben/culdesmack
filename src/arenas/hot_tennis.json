@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0",
+  "id": "hot_tennis",
+  "name": "Community Tennis Club",
+  "mode": "hot",
+  "theme": "tennis",
+  "bounds": {
+    "width": 32,
+    "length": 26,
+    "fenceHeight": 2.15
+  },
+  "spawns": [
+    {
+      "pos": [
+        -6,
+        0,
+        5
+      ],
+      "yaw": 2.48
+    },
+    {
+      "pos": [
+        6,
+        0,
+        -5
+      ],
+      "yaw": -0.72
+    },
+    {
+      "pos": [
+        6,
+        0,
+        5
+      ],
+      "yaw": -2.48
+    },
+    {
+      "pos": [
+        -6,
+        0,
+        -5
+      ],
+      "yaw": 0.72
+    }
+  ],
+  "props": [
+    {
+      "prefab": "hopper",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "fence",
+      "pos": [
+        -10,
+        0,
+        4
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "fence",
+      "pos": [
+        10,
+        0,
+        -3
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "chair",
+      "pos": [
+        9,
+        0,
+        7
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "fence",
+      "pos": [
+        -10,
+        0,
+        -7
+      ],
+      "destructible": true,
+      "fineValue": 240
+    },
+    {
+      "prefab": "fence",
+      "pos": [
+        0,
+        0,
+        -9
+      ],
+      "destructible": true,
+      "fineValue": 240
+    }
+  ],
+  "hazards": [
+    {
+      "type": "HOPPER",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": 3
+    }
+  ],
+  "modeConfig": {
+    "payloadPool": [
+      "russet",
+      "soda",
+      "pot",
+      "tank",
+      "casserole"
+    ],
+    "defaultFuseSec": 7.5
+  }
+}

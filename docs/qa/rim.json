@@ -1,0 +1,23 @@
+[
+  {
+    "degrees": 2,
+    "banks": 2,
+    "minRadius": 9.691242469209211,
+    "secondsToInterior": 0.38333333333333336,
+    "turnsBeforeReturn": 0.13163393317799837
+  },
+  {
+    "degrees": 5,
+    "banks": 2,
+    "minRadius": 10.333826972354354,
+    "secondsToInterior": 0.36666666666666664,
+    "turnsBeforeReturn": 0.12973494275570635
+  },
+  {
+    "degrees": 12,
+    "banks": 2,
+    "minRadius": 10.332040260793654,
+    "secondsToInterior": 0.36666666666666664,
+    "turnsBeforeReturn": 0.12865459291777626
+  }
+]
