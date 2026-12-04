@@ -16,8 +16,8 @@ const plans:{deg:number;setback:number;side:1|-1;wall:string;roof:string;trim:st
  {deg:46, setback:22,side:1, wall:'#c4d9c4',roof:'#474d55',trim:'#eee9d8',accent:'#3a7164',height:2.54,roofline:'hip'},
  {deg:91, setback:22.5,side:-1,wall:'#e3c6ad',roof:'#6b5548',trim:'#f6edce',accent:'#804e43',height:3.85,roofline:'front'},
  {deg:138,setback:22,side:1, wall:'#bdcfe0',roof:'#93594a',trim:'#e2e6db',accent:'#4b6985',height:3.08,roofline:'front'},
- {deg:180,setback:21,side:1, wall:'#efddb8',roof:'#4f6261',trim:'#eee9d8',accent:'#6d7458',height:2.54,roofline:'hip'},
- {deg:223,setback:22,side:-1,wall:'#cd8d78',roof:'#4d4f5e',trim:'#f6edce',accent:'#3a7164',height:3.85,roofline:'front'},
+ {deg:180,setback:20.4,side:1, wall:'#efddb8',roof:'#4f6261',trim:'#eee9d8',accent:'#6d7458',height:2.54,roofline:'hip'},
+ {deg:223,setback:20.6,side:-1,wall:'#cd8d78',roof:'#4d4f5e',trim:'#f6edce',accent:'#3a7164',height:3.85,roofline:'front'},
  {deg:269,setback:22.5,side:1, wall:'#ece6d6',roof:'#4c6079',trim:'#e2e6db',accent:'#804e43',height:3.08,roofline:'side'},
  {deg:314,setback:22,side:1, wall:'#e0c5aa',roof:'#3f5f50',trim:'#eee9d8',accent:'#4b6985',height:2.54,roofline:'side'}
 ]

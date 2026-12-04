@@ -41,6 +41,10 @@ export class Field {
  private regularArc=new T.RingGeometry(2.36,2.60,32,1,-1.36,2.72)
  private poweredArc=new T.RingGeometry(2.36,2.60,38,1,-1.65,3.30)
  private street?:ReturnType<typeof culdesac>
+ /** Closest the single-view camera sits on Maple Court. It still backs off to keep every player and the potato in frame. */
+ streetView=29
+ /** Where the single-view camera sits before it backs off, and how far it has backed off. */
+ private rig=new T.Vector3();private back=0
  cue:CueStyle='rally';cues?:Cues;private hulls:T.Mesh[]=[];flashes:T.MeshBasicMaterial[]=[];private tagNames:string[]=[]
  /** Per player id: the labels a tag prints for that player's swing and bunt, and an optional shot hint ('flick' or 'bunt'). */
  keys:{swing:string;bunt:string}[]=[];hints:string[]=[]
@@ -184,14 +188,17 @@ export class Field {
    else if(this.mode==='launch'){vec.set(7,7.2,15);look.set(-.3,1.9,1)}
    else if(this.mode==='cage'){vec.set(0,12.5,23);look.set(0,1,-2)}
    else if(count>1){const p=humans[i],x=p.x*.68+(b?.pos.x??0)*.32,z=p.z*.68+(b?.pos.z??0)*.32;vec.set(x,19.3,z+17.6);look.set(x,0,z)}
-   else{const x=(minX+maxX)*.39,z=(minZ+maxZ)*.41+.55,dis=Math.max(this.street?36.2:29.2,(maxX-minX+11)/Math.max(.8,this.camera.aspect)*1.58,(maxZ-minZ+12)*1.22);vec.set(x,dis*.91,z+dis*.84);look.set(x,.35,z)}
-   if(!this.ready||count>1){this.camera.position.copy(vec);this.center.copy(look)}else{const t=1-Math.exp(-dt*(this.mode==='launch'?12:4));this.camera.position.lerp(vec,t);this.center.lerp(look,t)}
+   else{const x=(minX+maxX)*.39,z=(minZ+maxZ)*.41+.55,dis=Math.max(this.street?this.streetView:29.2,(maxX-minX+11)/Math.max(.8,this.camera.aspect)*1.58,(maxZ-minZ+12)*1.22);vec.set(x,dis*.91,z+dis*.84);look.set(x,.35,z)}
+   if(!this.ready||count>1){this.rig.copy(vec);this.center.copy(look)}else{const t=1-Math.exp(-dt*(this.mode==='launch'?12:4));this.rig.lerp(vec,t);this.center.lerp(look,t)}
+   this.camera.position.copy(this.rig)
    aim.copy(this.center);if(this.shake>.02&&!this.attract){aim.x+=Math.sin(this.time*96)*this.shake*this.shakeLevel;aim.y+=Math.cos(this.time*73)*this.shake*this.shakeLevel*.55}
    this.camera.lookAt(aim);this.camera.updateMatrixWorld()
    if(!this.attract&&!('shotCount' in w)&&(this.mode==='hot'||this.mode==='yard')){const tangent=Math.tan(this.camera.fov*Math.PI/360);let pull=0
     const include=(x:number,y:number,z:number)=>{projected.set(x,y,z).applyMatrix4(this.camera.matrixWorldInverse);const required=Math.max(Math.abs(projected.x)/(tangent*this.camera.aspect*.87),Math.abs(projected.y)/(tangent*(projected.y>0?.72:.77)));pull=Math.max(pull,required+projected.z)}
     for(const p of w.players)if(p.alive&&(count===1||p===humans[i])){include(p.x,p.y+3.15,p.z);include(p.x,.05,p.z)}
     for(const ball of w.balls)if(ball.active){include(ball.pos.x,ball.pos.y+1,ball.pos.z);include(ball.pos.x,.05,ball.pos.z)}
+    // One shared view backs off quickly and drifts back in slowly, so a potato at the rim does not pump the zoom.
+    if(count===1){this.back=this.ready?this.back+(pull-this.back)*(1-Math.exp(-dt*(pull>this.back?10:1.3))):pull;pull=this.back}
     if(pull>.005){dolly.copy(this.camera.position).sub(aim).normalize();this.camera.position.addScaledVector(dolly,pull);this.camera.updateMatrixWorld()}
    }
    r.render(this.scene,this.camera)
