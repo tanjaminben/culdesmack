@@ -1,6 +1,7 @@
 // Thumb controls for phones and tablets. The pad emits the same key codes a keyboard does,
 // so the exhibition and the full game read it through their existing input paths.
-const CODES={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',swing:'KeyZ',bunt:'KeyX',dash:'KeyV',special:'KeyB'}
+import { icon } from './ui/icons'
+const CODES={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',swing:'KeyZ',bunt:'KeyX',dash:'KeyV'}
 type Key=keyof typeof CODES
 
 /** True on a touch-first device, or when ?touch forces the pad for testing. */
@@ -10,14 +11,13 @@ const send=(type:'keydown'|'keyup',code:string)=>dispatchEvent(new KeyboardEvent
 export class TouchPad{
  root=document.createElement('div')
  private held=new Set<Key>();private stick=-1;private ox=0;private oy=0;private base:HTMLElement;private knob:HTMLElement
- constructor(parent:HTMLElement,special=false){
+ constructor(parent:HTMLElement){
   const r=this.root;r.className='touchpad';r.hidden=true
   r.innerHTML='<div class="stickzone"><i class="stickbase"><b class="stickknob"></b></i></div>'
-   +'<div class="tbtn tswing" data-key="swing">SWING</div><div class="tbtn tbunt" data-key="bunt">BUNT</div><div class="tbtn tdash" data-key="dash">DASH</div>'
-   +(special?'<div class="tbtn tspecial" data-key="special">SPECIAL</div>':'')
+   +'<div class="tbtn tswing" data-key="swing">'+icon('bat')+'SWING</div><div class="tbtn tbunt" data-key="bunt">'+icon('bunt')+'BUNT</div><div class="tbtn tdash" data-key="dash">'+icon('bolt')+'DASH</div>'
   parent.append(r);this.base=r.querySelector('.stickbase')!;this.knob=r.querySelector('.stickknob')!
   const zone=r.querySelector<HTMLElement>('.stickzone')!
-  zone.addEventListener('pointerdown',e=>{if(this.stick>=0)return;e.preventDefault();this.stick=e.pointerId;zone.setPointerCapture(e.pointerId);const box=zone.getBoundingClientRect();this.ox=e.clientX;this.oy=e.clientY;this.base.style.left=e.clientX-box.left-56+'px';this.base.style.top=e.clientY-box.top-56+'px';this.base.style.bottom='auto';this.steer(0,0)})
+  zone.addEventListener('pointerdown',e=>{if(this.stick>=0)return;e.preventDefault();this.stick=e.pointerId;zone.setPointerCapture(e.pointerId);const box=zone.getBoundingClientRect();this.ox=e.clientX;this.oy=e.clientY;this.base.style.left=e.clientX-box.left-58+'px';this.base.style.top=e.clientY-box.top-58+'px';this.base.style.bottom='auto';this.steer(0,0)})
   zone.addEventListener('pointermove',e=>{if(e.pointerId===this.stick)this.steer(e.clientX-this.ox,e.clientY-this.oy)})
   const drop=(e:PointerEvent)=>{if(e.pointerId!==this.stick)return;this.stick=-1;this.steer(0,0);this.base.style.left=this.base.style.top=this.base.style.bottom=''}
   zone.addEventListener('pointerup',drop);zone.addEventListener('pointercancel',drop)

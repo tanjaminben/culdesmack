@@ -3,7 +3,7 @@ import type { Ball, Player } from './SimulationWorld'
 import type { Match } from './match'
 export const TIERS=['New Neighbor','Weekend Dad','Little League All-Star','Block Captain','HOA Overlord']
 export const REACTION=[.36,.24,.14,.08,.04], PRECISION=[.14,.09,.05,.025,.010]
-export type State='INTERCEPT_PAYLOAD'|'CHARGE_AND_AIM'|'EVADE_BLAST'|'TRIGGER_SPECIAL'|'COVER_LANE'
+export type State='INTERCEPT_PAYLOAD'|'CHARGE_AND_AIM'|'EVADE_BLAST'|'COVER_LANE'
 export class Brain {
   state:State='INTERCEPT_PAYLOAD'; intent:Command=command(); seen=''; ready=0; error=0; decision=0; fired=false; focus=-1; nextDecision=0; releaseAt=Infinity; timedBunt=false
   predictedX=0;predictedZ=0
@@ -40,7 +40,7 @@ export class Brain {
   }
   tick(w:Match,p:Player){
     const tier=p.seat.tier,c=this.intent
-    c.swing=c.bunt=c.dash=c.special=c.jump=false
+    c.swing=c.bunt=c.dash=false
     let ball:Ball|undefined,near=Infinity,idx=0
     for(let i=0;i<w.balls.length;i++){const b=w.balls[i];if(!b.active)continue;const dist=Math.hypot(b.pos.x-p.x,b.pos.z-p.z)+(b.owner===p.id?9:0)-(b.chaser===p.id?1000:0);if(dist<near){near=dist;ball=b;idx=i}}
     if(!ball){this.seen='';this.releaseAt=Infinity;c.x=c.z=c.aimX=c.aimZ=0;c.hold=false;if(tier>=2)this.seekPickup(w,p);return}
@@ -86,12 +86,10 @@ export class Brain {
     this.state='INTERCEPT_PAYLOAD';this.face(c,tx-p.x,tz-p.z)
     c.hold=tier>0&&this.decision<.14&&t>.11&&d<12
     c.dash=tier>=2&&p.dashCD===0&&(tier!==4||remaining>1.4)&&t>.15&&t<.55&&Math.hypot(tx-p.x,tz-p.z)>3.3
-    if(p.clout>=1&&p.power<=0&&tier>0&&(b.speed>33||short||p.seat.char>=3)){this.state='TRIGGER_SPECIAL';c.special=true}
-    if(expect>2.75&&expect<4.4&&t<.24&&tier>=2)c.jump=p.grounded
     if(tier>=3&&b.owner!==p.id&&p.recovery<=0&&!this.fired&&t>0&&t<=.23&&Math.hypot(tx-p.x,tz-p.z)<2.3&&expect<p.y+3){
       this.state='CHARGE_AND_AIM';this.releaseAt=w.elapsed+Math.max(0,t+this.error-DT);this.timedBunt=short&&!!victim&&Math.hypot(victim.x-p.x,victim.z-p.z)<5;this.fired=true;this.nextDecision=w.elapsed+.32;return
     }
-    const window=p.seat.gear===5&&tier>=2?.025:tier>=3?.075:.10
+    const window=tier>=3?.075:.10
     if(!this.fired&&p.recovery<=0&&d<2.6+b.speed*(window+.035)&&t<=window+this.error&&b.pos.y<p.y+3.8){
       this.state='CHARGE_AND_AIM';const td=victim?Math.hypot(victim.x-p.x,victim.z-p.z):Infinity
       c.bunt=short&&td<5&&tier>0;c.swing=!c.bunt;c.hold=false
@@ -100,7 +98,7 @@ export class Brain {
   }
   apply(p:Player,think:boolean,w:Match){if(think)this.tick(w,p);const c=p.input,a=this.intent
     c.x=a.x;c.z=a.z;c.aimX=a.aimX;c.aimZ=a.aimZ;c.hold=a.hold
-    c.swing=think&&a.swing;c.bunt=think&&a.bunt;c.dash=think&&a.dash;c.special=think&&a.special;c.jump=think&&a.jump
+    c.swing=think&&a.swing;c.bunt=think&&a.bunt;c.dash=think&&a.dash
     if(w.elapsed+DT*.3>=this.releaseAt){c.bunt=this.timedBunt;c.swing=!c.bunt;c.hold=false;this.releaseAt=Infinity}
   }
 }

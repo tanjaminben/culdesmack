@@ -7,10 +7,15 @@ const labels=new Map<number,T.SpriteMaterial>()
 function labelMaterial(kind:number){
  const existing=labels.get(kind);if(existing)return existing
  const canvas=document.createElement('canvas');canvas.width=360;canvas.height=64
- const g=canvas.getContext('2d')!,boost=boosts[kind]
- g.fillStyle='#173b34';g.fillRect(3,3,354,58);g.fillStyle=boost.color;g.fillRect(3,49,354,12)
- g.fillStyle='#fff5db';g.font='bold 41px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(boost.name.toUpperCase(),180,29)
+ const g=canvas.getContext('2d')!,boost=boosts[kind],face='800 36px "Barlow Condensed","Arial Narrow",sans-serif'
  const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace
+ // The same pill as a player tag: ink fill, a border in the pickup's colour, a hard shadow under it.
+ const draw=()=>{g.clearRect(0,0,360,64);g.font=face;g.textAlign='center';g.textBaseline='middle';(g as unknown as {letterSpacing:string}).letterSpacing='2px'
+  const text=boost.name.toUpperCase(),w=Math.min(352,g.measureText(text).width+52),x=180-w/2
+  g.fillStyle='#08130f';g.beginPath();g.roundRect(x,8,w,52,26);g.fill()
+  g.fillStyle='#10231c';g.strokeStyle=boost.color;g.lineWidth=5;g.beginPath();g.roundRect(x+2.5,4.5,w-5,47,23.5);g.fill();g.stroke()
+  g.fillStyle='#fff6dc';g.fillText(text,180,29);tex.needsUpdate=true}
+ draw();document.fonts?.load(face).then(draw,()=>{})
  const mat=new T.SpriteMaterial({map:tex,depthWrite:false});labels.set(kind,mat);return mat
 }
 function icon(kind:number){return model('court-pickup-'+kind,b=>{

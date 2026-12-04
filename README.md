@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open the printed localhost address. Select **First return** for a guided serve or **Play ball** to choose an event. In Hot Potato the last hitter is immune when the fuse expires. Everyone else inside the blast loses a heart. Three lost hearts eliminates a neighbor.
+Open the printed localhost address. Select **First return** for a guided serve or **Play** to choose an event. In Hot Potato the last hitter is immune when the fuse expires. Everyone else inside the blast loses a heart. Three lost hearts eliminates a neighbor.
 
 The standalone Maple Court exhibition opens at `/?beta`. Its **Practice swing & bunt** court lets you practice against a stationary neighbor and change tools from the rules menu. `/?practice` opens the original engineering graybox. Build the full static game with `npm run build` and serve it using `npm run preview`. Serve the contents of `dist/` over HTTP.
 
@@ -26,10 +26,10 @@ The standalone Maple Court exhibition opens at `/?beta`. Its **Practice swing & 
 | Charge a flick | Hold Z, release near the potato | Hold J or Space, release | Hold A / Cross, release |
 | Bunt, a short soft tap | X | K | B / Circle |
 | Dash | V | I | Either trigger |
-| Jump | N | U | Left bumper |
-| Clique special | B | O | Y / Triangle |
 | Aim independently | Main keyboard aim cluster is configurable | T F G H | Right stick |
 | Pause | Escape | Escape | Start |
+
+Every neighbor and every tool plays with the same three moves: swing, bunt and dash. The eight tools differ only in power, reach and speed, and each spends nine rating points across the three. The lineup and the exhibition show the ratings as bars.
 
 Left-click also drives and right-click bunts in the full game. In the exhibition, **H** opens the rules and tool selector. Hold a swing for a quarter second to flick at the nearest opponent. A clean connection seats them for 1.45 seconds. An on-time return or the start of a dash can counter it.
 

@@ -1,7 +1,7 @@
 import { ACTIONS, defaultKeys, defaultPad, type Action, type Binding, type Saved } from './save'
 import { command, type Command } from './sim/types'
 type Capture={device:'keys'|'pads';seat:number;action:Action;armed:boolean;callback:()=>void}
-const actions:Action[]=['swing','bunt','dash','jump','special','pause']
+const actions:Action[]=['swing','bunt','dash','pause']
 export class Controls {
  held=new Set<string>();down=new Set<string>();up=new Set<string>();mouse=false;mouseBunt=false;mouseRelease=false;focusGame=false;twoKeys=false
  caps:Capture|null=null;padIndex:number[]=[];prev:Record<string,boolean>[]=Array.from({length:4},()=>({}));press:Record<string,boolean>[]=Array.from({length:4},()=>({}));release:boolean[]=[false,false,false,false]
@@ -48,7 +48,7 @@ export class Controls {
  sample(seat:number,device:string,c:Command){
   const key=device==='keys2'?1:device==='keys1'||device==='auto'?0:-1,pad=device.startsWith('pad')?Number(device.slice(3)):device==='auto'?0:-1
   const k=this.save.keys[Math.max(key,0)],m=this.save.pads[Math.max(pad,0)],g=pad>=0?navigator.getGamepads?.()[this.padIndex[pad]]??undefined:undefined
-  const aliases:Partial<Record<Action,string>>={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',swing:'KeyZ',bunt:'KeyX',dash:'KeyV',jump:'KeyN',special:'KeyB'}
+  const aliases:Partial<Record<Action,string>>={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',swing:'KeyZ',bunt:'KeyX',dash:'KeyV'}
   const keyDown=(set:Set<string>,a:Action)=>key>=0&&(set.has(k[a])||(key===0&&k[a]===defaultKeys[0][a]&&((a==='swing'&&set.has('Space'))||(!this.twoKeys&&!!aliases[a]&&set.has(aliases[a]!)))))
   const val=(a:Action)=>Math.max(keyDown(this.held,a)?1:0,this.analog(g,m[a]))
   const edge=(a:Action)=>!!(keyDown(this.down,a)||(pad>=0&&this.press[pad][a]))
@@ -57,7 +57,7 @@ export class Controls {
   if(Math.abs(c.x)<.14)c.x=0;if(Math.abs(c.z)<.14)c.z=0
   c.aimX=val('aimRight')-val('aimLeft');c.aimZ=val('aimDown')-val('aimUp')
   c.hold=val('swing')>.45||(seat===0&&this.mouse);c.swing=keyDown(this.up,'swing')||(pad>=0&&this.release[pad])||(seat===0&&this.mouseRelease)
-  c.bunt=edge('bunt')||(seat===0&&this.mouseBunt);c.dash=edge('dash');c.jump=edge('jump');c.special=edge('special')
+  c.bunt=edge('bunt')||(seat===0&&this.mouseBunt);c.dash=edge('dash')
  }
  consumed(){this.down.clear();this.up.clear();this.mouseRelease=this.mouseBunt=false;for(let i=0;i<4;i++){for(const k of Object.keys(this.press[i]))this.press[i][k]=false;this.release[i]=false}}
 }

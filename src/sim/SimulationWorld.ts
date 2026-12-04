@@ -1,10 +1,11 @@
 import { Body, Box, ContactMaterial, Material, Plane, Sphere, Vec3, World, SAPBroadphase } from 'cannon-es'
+import { toolOf } from './tools'
 import { clamp, command, DT, fuseRate, generator, mph, stats, type Arena, type Command, type GameEvent, type Options, type Payload, type PropDef, type Seat, type Shot } from './types'
 export const FEEL={ run:11, dash:21, coyote:.12, buffer:.15, chargeTime:.25, whackStun:.45, stunGrace:2.5, reach:2.6, vertical:.4, low:22, high:174, minStop:.045, maxStop:.28, critical:.05, magnus:1.8, radius:6.5 }
 export class Player {
   x:number; z:number; y=0; px:number; pz:number; py=0; vy=0; yaw:number; aimX=0; aimZ=-1
   charge=0; swingPower=0; swing=0; buffer=0; shot:Shot='swing'; swingAge=0; recovery=0; dash=0; dashCD=0; coyote=.12
-  bigSwing=0;rush=0;mitt=0;hitUntil=0;lastBlastRally=-1;dizzy=0;dizzyCD=0;safe=false; alive=true; lives=3; clout=0; power=0; zoned=0; stun=0; grounded=true; rag:Body
+  bigSwing=0;rush=0;mitt=0;hitUntil=0;lastBlastRally=-1;dizzy=0;dizzyCD=0;safe=false; alive=true; lives=3; stun=0; grounded=true; rag:Body
   swingContacts=0; whackWindow=0; dizzyLength=0
   get windup(){return clamp(this.charge/FEEL.chargeTime,0,1)}
   get flickReady(){return this.charge>=FEEL.chargeTime}
@@ -15,6 +16,8 @@ export class Player {
     this.rag.sleep()
   }
 }
+/** How far this player's swing connects: the tool's reach, wider while Big Swing is held. */
+export const reach=(p:Player)=>FEEL.reach*toolOf(p.seat.gear).reach*(p.bigSwing>0?1.55:1)
 export class Ball {
   active=false;aimedAt=-1;chaser=-1;fuseCredit=1.6;rallyId=0;rimBanks=0;looseBanks=0;impact=0;impactBurst=false; kind:Payload='russet'; fuse=0; owner=-1; hits=0; spin=0; lock=0; heat=0; tick=0; age=0; bounceCD=0; mini=false
   soft=0;bankCooldown=0;flickTo=-1;flickTTL=0;before=new Vec3();prev=new Vec3(); from=new Vec3(); body:Body
@@ -77,7 +80,6 @@ export class SimulationWorld {
   protected powerStat(_p:Player){return 1}
   protected curveStat(_p:Player){return 1}
   protected target(_p:Player):{x:number;z:number}|undefined{return undefined}
-  protected performSpecial(_p:Player){}
   protected onContact(_p:Player,_b:Ball,_shot:Shot,_crit:boolean){}
   protected onBlast(_b:Ball,_radius:number){}
   protected ballRules(_b:Ball){}
@@ -111,59 +113,50 @@ export class SimulationWorld {
     p.bigSwing=Math.max(0,p.bigSwing-DT);p.rush=Math.max(0,p.rush-DT);p.mitt=Math.max(0,p.mitt-DT)
     p.whackWindow=Math.max(0,p.whackWindow-DT);p.dizzyCD=Math.max(0,p.dizzyCD-DT)
     p.px=p.x;p.py=p.y;p.pz=p.z;p.swing=Math.max(0,p.swing-DT);p.buffer=Math.max(0,p.buffer-DT);p.swingAge+=DT
-    p.recovery=Math.max(0,p.recovery-DT);p.dashCD=Math.max(0,p.dashCD-DT);p.dash=Math.max(0,p.dash-DT);p.power=Math.max(0,p.power-DT);p.zoned=Math.max(0,p.zoned-DT)
+    p.recovery=Math.max(0,p.recovery-DT);p.dashCD=Math.max(0,p.dashCD-DT);p.dash=Math.max(0,p.dash-DT)
     if(p.stun>0){p.stun-=DT;p.x=p.rag.position.x;p.z=p.rag.position.z;p.y=Math.max(0,p.rag.position.y-.55);if(p.stun<=0){p.rag.sleep();p.rag.collisionFilterMask=0;p.y=0}return}
     if(p.dizzy>0){p.dizzy=Math.max(0,p.dizzy-DT);p.charge=p.buffer=p.swing=0;return}
     if(!p.alive)return
     const c=p.input;const mag=Math.hypot(c.x,c.z)
     if(mag>.14){p.aimX=c.x/Math.max(mag,1e-6);p.aimZ=c.z/Math.max(mag,1e-6);p.yaw=Math.atan2(p.aimX,p.aimZ)}
     if(c.dash&&p.dashCD<=0){p.dash=.19;p.dashCD=1.2;p.stat.dodges++;this.emit('dash',p.x,p.y,p.z,p.id)}
-    const terrain=this.terrain(p);const run=FEEL.run*(p.rush>0?1.4:1)*this.runStat(p)*terrain*(p.zoned>0?.65:1)*(p.flickReady?.78:1)
+    const terrain=this.terrain(p);const run=FEEL.run*(p.rush>0?1.4:1)*this.runStat(p)*terrain*(p.flickReady?.78:1)
     const speed=p.dash>0?FEEL.dash:run*Math.min(1,mag)
     const w=this.arena.bounds.width/2-.7,l=this.arena.bounds.length/2-.7
     p.x=clamp(p.x+p.aimX*speed*DT,-w,w);p.z=clamp(p.z+p.aimZ*speed*DT,-l,l)
-    p.grounded=p.y<=.01;p.coyote=p.grounded?FEEL.coyote:Math.max(0,p.coyote-DT)
-    if(c.jump&&p.coyote>0){p.vy=7;p.coyote=0;p.y=.02}
+    p.grounded=p.y<=.01
     p.y=Math.max(0,p.y+p.vy*DT);p.vy=p.y===0?0:p.vy-19*DT
-    if(c.special&&p.clout>=1&&p.power<=0)this.performSpecial(p)
     if(c.hold){const next=p.charge+DT;p.charge=next>=FEEL.chargeTime-1e-9?FEEL.chargeTime:next}
-    if((c.swing||c.bunt)&&p.recovery<=0){p.shot=c.bunt?'bunt':'swing';p.swingContacts=0;p.whackWindow=c.bunt?0:FEEL.buffer;p.buffer=FEEL.buffer;p.swingAge=0;p.swing=.32;p.recovery=p.seat.gear===1?.26:p.seat.gear===2?.38:.3;this.emit('whiff',p.x,p.y+1,p.z,p.id)}
+    if((c.swing||c.bunt)&&p.recovery<=0){p.shot=c.bunt?'bunt':'swing';p.swingContacts=0;p.whackWindow=c.bunt?0:FEEL.buffer;p.buffer=FEEL.buffer;p.swingAge=0;p.swing=.32;p.recovery=toolOf(p.seat.gear).recovery;this.emit('whiff',p.x,p.y+1,p.z,p.id)}
     else if(!c.hold&&p.buffer===0)p.charge=0
   }
   tryHit(p:Player,b:Ball){
     const v=b.vel;const speed2=v.lengthSquared();const dx=p.x-b.pos.x,dz=p.z-b.pos.z
     const time=speed2>.1?(dx*v.x+dz*v.z)/speed2:0
-    const reach=FEEL.reach*(p.bigSwing>0?1.55:1)*(p.zoned>0?.65:1)
+    const within=reach(p)
     const t=clamp(time,-DT,0);const ax=dx-v.x*t,az=dz-v.z*t
-    if(ax*ax+az*az>reach*reach||b.pos.y>p.y+2.65+FEEL.vertical+(p.bigSwing>0?.38:0)||b.pos.y<p.y-.4)return
-    if(p.dash<=0&&Math.hypot(p.input.aimX,p.input.aimZ)>.2&&ax*p.aimX+az*p.aimZ>reach*.96)return
-    const sweet=p.seat.gear===5?1/60:FEEL.critical
-    const onTime=Math.abs(time+p.swingAge)<=sweet
-    const crit=p.seat.gear===5?onTime&&b.speed>=8&&ax*ax+az*az<1.4**2:onTime||(p.power>0&&p.seat.char<3)
-    this.hit(p,b,p.shot,crit)
+    if(ax*ax+az*az>within*within||b.pos.y>p.y+2.65+FEEL.vertical+(p.bigSwing>0?.38:0)||b.pos.y<p.y-.4)return
+    if(p.dash<=0&&Math.hypot(p.input.aimX,p.input.aimZ)>.2&&ax*p.aimX+az*p.aimZ>within*.96)return
+    this.hit(p,b,p.shot,Math.abs(time+p.swingAge)<=FEEL.critical)
   }
   hit(p:Player,b:Ball,shot:Shot,crit:boolean){
-    const old=b.speed, power=p.windup*1.2, gear=p.seat.gear, c=p.input
+    const old=b.speed, power=p.windup*1.2, c=p.input
     b.flickTo=-1;b.rimBanks=0;b.looseBanks=0;p.shot=shot;p.swing=shot==='bunt'?.22:.192
     const rival=this.target(p);let ax=c.aimX,az=c.aimZ
     if(Math.hypot(ax,az)<.12){if(Math.hypot(c.x,c.z)>.2){ax=p.aimX;az=p.aimZ}else if(rival){ax=rival.x-b.pos.x;az=rival.z-b.pos.z}else{ax=p.aimX;az=p.aimZ}}
     const norm=Math.hypot(ax,az)||1;ax/=norm;az/=norm;p.yaw=Math.atan2(ax,az)
-    let speed=clamp((Math.max(FEEL.low,old)*1.105+2+power*8)*this.powerStat(p)*(crit?1.35:1),22,FEEL.high)
+    let speed=clamp((Math.max(FEEL.low,old)*1.105+2+power*8)*this.powerStat(p)*toolOf(p.seat.gear).power*(crit?1.35:1),22,FEEL.high)
     const distance=rival?Math.max(2,Math.hypot(rival.x-b.pos.x,rival.z-b.pos.z)):9
     const level=clamp((1.25-b.pos.y+6.5*(distance/speed)**2)/distance,-.18,.29)
-    let lift=gear===3&&power>.6?.33:level
-    if(gear===5){speed=crit?FEEL.high:Math.max(7,old);if(!crit&&shot==='swing')lift=-.09}
-    if(gear===1)speed*=.96
+    let lift=level
     if(p.bigSwing>0&&shot!=='bunt')speed=Math.min(FEEL.high,speed*1.24)
     if(shot==='bunt'){speed=Math.max(2.7,old*.15);lift=.12;p.stat.bunts++}
     const flat=speed*Math.sqrt(1-lift*lift);b.vel.set(ax*flat,speed*lift,az*flat);b.soft=shot==='bunt'?1.9:0
     const curveRequested=p.seat.bot||Math.hypot(c.aimX,c.aimZ)>.2
-    b.spin=curveRequested?(c.x*az-c.z*ax)*(.42+power)*this.curveStat(p)*(gear===1?1.4:1):0
+    b.spin=curveRequested?(c.x*az-c.z*ax)*(.42+power)*this.curveStat(p):0
     b.pos.y=clamp(b.pos.y,p.y+.7,p.y+2.5);b.body.wakeUp();b.owner=p.id;b.hits++;b.lock=.12;b.heat=crit?1:.45
     if(crit){const extra=this.arena.mode==='hot'?Math.min(.8,b.fuseCredit):.8;b.fuse+=extra;b.fuseCredit=Math.max(0,b.fuseCredit-extra)}
-    if(gear===2&&crit)b.fuse=Math.max(.22,b.fuse-.5)
-    if(gear===5&&crit)p.recovery=Math.max(p.recovery,.49)
-    p.swingPower=power;p.buffer=0;p.charge=0;p.stat.hits++;p.stat.crits+=crit?1:0;p.stat.peak=Math.max(p.stat.peak,mph(speed));if(p.power<=0)p.clout=clamp(p.clout+(crit?.28:.16),0,1)
+    p.swingPower=power;p.buffer=0;p.charge=0;p.stat.hits++;p.stat.crits+=crit?1:0;p.stat.peak=Math.max(p.stat.peak,mph(speed))
     this.freeze=this.stopLength=FEEL.minStop+(FEEL.maxStop-FEEL.minStop)*clamp((speed-22)/138,0,1)
     this.emit(shot==='bunt'?'bunt':crit?'crit':'hit',b.pos.x,b.pos.y,b.pos.z,p.id,mph(speed),b.kind)
     this.onContact(p,b,shot,crit)

@@ -1,4 +1,5 @@
 import type {Arena} from './sim/types'
+import { tools } from './sim/tools'
 import a0 from './arenas/hotpotato_maple_court.json'
 import a1 from './arenas/hot_pool.json'
 import a2 from './arenas/hot_deck.json'
@@ -162,10 +163,10 @@ export const roster=[
     "bio": "Built the first concrete Wiffle bat in 1978 and refuses to apologize."
   }
 ]
-export const gearNames=['Aluminum Little League Bat','Oversized 90s Tennis Racquet','12-Inch Cast-Iron Skillet','Titanium Golf Driver','Concrete-Filled Wiffle Bat','Foam Pool Noodle','Rubber Chicken','Barbecue Spatula']
+export { tools } from './sim/tools'
+export const gearNames=tools.map(t=>t.name)
 export const gearOpen=(id:number,unlocks:number)=>id===2||id>=6||id<unlocks
 export const cliques=['The Grill Dads','The HOA Board','The Racket Moms','The Cul-de-Sac Menaces']
-export const specials=['Click the Tongs Twice','By-Law Enforcement','Extreme Carpool','Ding-Dong Ditch']
 export const modes={hot:'Hot Potato',launch:'Launch Day',yard:'Yard Sale',cage:'Batting Cage Blitz',practice:'Batting Lab'}
 export const upgrades=['Extra Foil Layers','Overclocked Microwave Fuse','Rocket-Fizz Core','Aero-Butter Coating']
 export const upgradeCost=[120,180,260,210]

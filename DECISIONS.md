@@ -22,41 +22,45 @@ The original whitebox produced a 137 mph return and about 112 ms of contact free
 
 Early mixed-kit pods gave some tools more appearances than others. The final schedule crosses all twelve characters through every starting position and gives each of the eight tools the same number of appearances. All 300 matches count, including losses and untouched serves. The harness exits nonzero on any failed requirement.
 
+In December 2026 Ben asked for one set of mechanics. Clique specials, the clout meter, the jump and every tool-specific rule were removed. Each player has swing, bunt and dash. A tool is three ratings from one to five, for power, reach and speed, and every tool spends nine points. A rating point is worth four percent of exit speed, five percent of reach or 0.04 seconds of recovery. Neighbors keep their run, power and curve ratings. The series below was rerun on these rules. Rallies now average 11.36 returns per detonation against a ceiling of 11, so that gate is open.
+
+The same pass replaced the interface. One kit in `src/style.css` sets the palette, the typeface, one corner radius, one outline weight and one button lip. `src/ui/icons.ts` holds the single icon set. `src/view/portraits.ts` renders each neighbor once from the toy model, so the face on a scoreboard chip is the face on the court. Menus use steppers that wrap the original selects, and a card footer stays in view while a tall card scrolls.
+
 ## Measured 300-match series
 
 Maple Court, three stocks, 120-second regulation. Seed ranges and the seat crossover schedule are fixed in the harness. The adjacent test uses 30 matched-equipment team games per boundary. The Overlord sample contains 60 mixed-kit team games and 120 four-player free-for-alls. An appearance means one character slot in a played game. Each twelve-game block gives every character one game per starting position and every tool six appearances. The roster and tool orders are independently shuffled.
 
-- Weekend Dad over New Neighbor — 93.3% (28/30)
-- Little League All-Star over Weekend Dad — 76.7% (23/30)
+- Weekend Dad over New Neighbor — 100.0% (30/30)
+- Little League All-Star over Weekend Dad — 73.3% (22/30)
 - Block Captain over Little League All-Star — 73.3% (22/30)
-- HOA Overlord over Block Captain — 76.7% (23/30)
+- HOA Overlord over Block Captain — 90.0% (27/30)
 
 | Entrant | 2v2 | FFA |
 | --- | --- | --- |
-| Greg | 65.0% (13/20) | 27.5% (11/40) |
-| Dale | 45.0% (9/20) | 30.0% (12/40) |
-| Big Lou | 65.0% (13/20) | 35.0% (14/40) |
-| Karen | 45.0% (9/20) | 17.5% (7/40) |
-| Arthur | 40.0% (8/20) | 27.5% (11/40) |
-| Deb | 35.0% (7/20) | 20.0% (8/40) |
-| Tanya | 55.0% (11/20) | 32.5% (13/40) |
-| Marge | 55.0% (11/20) | 25.0% (10/40) |
-| Chloe | 40.0% (8/20) | 27.5% (11/40) |
-| Toby | 75.0% (15/20) | 25.0% (10/40) |
-| Maya | 40.0% (8/20) | 20.0% (8/40) |
-| Gramps | 40.0% (8/20) | 12.5% (5/40) |
-| Aluminum Little League Bat | 46.7% (14/30) | 28.3% (17/60) |
-| Oversized 90s Tennis Racquet | 50.0% (15/30) | 31.7% (19/60) |
-| 12-Inch Cast-Iron Skillet | 53.3% (16/30) | 23.3% (14/60) |
-| Titanium Golf Driver | 46.7% (14/30) | 25.0% (15/60) |
+| Greg | 50.0% (10/20) | 20.0% (8/40) |
+| Dale | 35.0% (7/20) | 30.0% (12/40) |
+| Big Lou | 45.0% (9/20) | 25.0% (10/40) |
+| Karen | 45.0% (9/20) | 12.5% (5/40) |
+| Arthur | 60.0% (12/20) | 30.0% (12/40) |
+| Deb | 40.0% (8/20) | 17.5% (7/40) |
+| Tanya | 45.0% (9/20) | 35.0% (14/40) |
+| Marge | 45.0% (9/20) | 32.5% (13/40) |
+| Chloe | 45.0% (9/20) | 17.5% (7/40) |
+| Toby | 60.0% (12/20) | 10.0% (4/40) |
+| Maya | 75.0% (15/20) | 25.0% (10/40) |
+| Gramps | 55.0% (11/20) | 45.0% (18/40) |
+| Aluminum Little League Bat | 53.3% (16/30) | 21.7% (13/60) |
+| Oversized 90s Tennis Racquet | 50.0% (15/30) | 25.0% (15/60) |
+| 12-Inch Cast-Iron Skillet | 43.3% (13/30) | 33.3% (20/60) |
+| Titanium Golf Driver | 43.3% (13/30) | 21.7% (13/60) |
 | Concrete-Filled Wiffle Bat | 56.7% (17/30) | 23.3% (14/60) |
-| Foam Pool Noodle | 43.3% (13/30) | 16.7% (10/60) |
-| Rubber Chicken | 53.3% (16/30) | 35.0% (21/60) |
-| Barbecue Spatula | 50.0% (15/30) | 16.7% (10/60) |
+| Foam Pool Noodle | 46.7% (14/30) | 28.3% (17/60) |
+| Rubber Chicken | 56.7% (17/30) | 18.3% (11/60) |
+| Barbecue Spatula | 50.0% (15/30) | 28.3% (17/60) |
 
-Completed 300/300 games. Recorded 86371 returns in 7974 detonations, including untouched serves. Mean 10.832 returns per detonation.
+Completed 300/300 games. Recorded 88748 returns in 7810 detonations, including untouched serves. Mean 11.363 returns per detonation.
 
 - difficulty gate PASS
 - teams gate OPEN
 - ffa gate OPEN
-- rallies gate PASS
+- rallies gate OPEN

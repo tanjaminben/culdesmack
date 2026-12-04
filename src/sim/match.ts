@@ -1,10 +1,10 @@
 import { RaycastResult } from 'cannon-es'
 import { ArenaCompiler } from './ArenaCompiler'
-import { Ball, Player, Property, SimulationWorld, FEEL } from './SimulationWorld'
+import { Ball, Player, Property, SimulationWorld, FEEL, reach as reachOf } from './SimulationWorld'
 import { boosts, makePickups, type CourtPickup } from './pickups'
 import { ReturnChoices } from './returns'
 import { Brain } from './bots'
-import { roster, specials } from '../content'
+import { roster } from '../content'
 import { clamp, DT, type Options, type Payload, type Shot } from './types'
 export class Match extends SimulationWorld {
   private readonly propRay=new RaycastResult()
@@ -22,7 +22,7 @@ export class Match extends SimulationWorld {
   protected playerContacts(){
     for(const p of this.players){
       if(!p.alive||p.whackWindow<=0||p.stun>0||p.dizzy>0)continue
-      const big=p.bigSwing>0,reach=FEEL.reach*(big?1.55:1)*(p.zoned>0?.65:1)
+      const big=p.bigSwing>0,reach=reachOf(p)
       const facingX=Math.sin(p.yaw),facingZ=Math.cos(p.yaw),edge=Math.cos(big?1.65:1.36)
       for(const other of this.players){
         const bit=1<<other.id
@@ -150,9 +150,9 @@ export class Match extends SimulationWorld {
     this.seatWithStars(to,1.45);b.vel.x*=.52;b.vel.z*=.52;b.vel.y=3.5
     this.emit('dizzy',to.x,1.45,to.z,to.id,1450,'Seated')
   }
-  protected runStat(p:Player){return (1+(roster[p.seat.char].stats[0]-7)*.012)*(p.power>0&&Math.floor(p.seat.char/3)===2?1.62:1)}
+  protected runStat(p:Player){return 1+(roster[p.seat.char].stats[0]-7)*.012}
   protected powerStat(p:Player){return 1+(roster[p.seat.char].stats[1]-7)*.006}
-  protected curveStat(p:Player){return (1+(roster[p.seat.char].stats[2]-7)*.035)*(p.power>0&&Math.floor(p.seat.char/3)===2?2:1)}
+  protected curveStat(p:Player){return 1+(roster[p.seat.char].stats[2]-7)*.035}
   move(p:Player){
     super.move(p)
     const radius=this.arena.bounds.radius
@@ -165,14 +165,6 @@ export class Match extends SimulationWorld {
       if(k==='pool'||k==='slide'||k==='trampoline'||k==='bunker'||k==='pond')continue
       const radius=k==='gazebo'?1.38:k==='wagon'?1.24:.71,n=Math.hypot(dx,dz);if(n>0&&n<radius){p.x=q.x+dx/n*radius;p.z=q.z+dz/n*radius}
     }
-  }
-  protected performSpecial(p:Player){
-    const clique=Math.floor(p.seat.char/3);p.clout=0;p.stat.specials++;p.power=clique===0?2.5:3
-    if(clique===1){let lead:Player|undefined;for(const v of this.players)if(v.alive&&this.team(v)!==this.team(p)&&(!lead||this.rank(v)>this.rank(lead)))lead=v;if(lead)lead.zoned=3}
-    if(clique===3){const b=this.balls.find(v=>v.active);if(b){const n=Math.hypot(b.vel.x,b.vel.z)||1,pastX=p.x,pastZ=p.z
-      const x=b.pos.x-b.vel.x/n*1.25,z=b.pos.z-b.vel.z/n*1.25,d=Math.hypot(x-p.x,z-p.z)||1,range=Math.min(d,6)
-      p.x=clamp(p.x+(x-p.x)/d*range,-this.arena.bounds.width/2+1,this.arena.bounds.width/2-1);p.z=clamp(p.z+(z-p.z)/d*range,-this.arena.bounds.length/2+1,this.arena.bounds.length/2-1);this.emit('decoy',pastX,1,pastZ,p.id)}}
-    this.emit('special',p.x,p.y+1,p.z,p.id,clique,specials[clique])
   }
   private sweepProp(b:Ball){
     // A fast shot can cross a thin fence between Cannon steps. Resolve its first physical impact.
@@ -228,7 +220,6 @@ export class Match extends SimulationWorld {
     if(b.pos.y>10){b.pos.y=10;b.vel.y=-Math.abs(b.vel.y)*.6}
     if(b.kind==='soda'){const k=1+DT*.025;b.vel.x*=k;b.vel.z*=k;b.spin+=Math.sin(b.age*7)*.026}
     if(b.kind==='pot')b.vel.y-=DT*3.5
-    if(b.owner>=0&&this.players[b.owner]?.seat.gear===4)b.vel.x+=Math.sin(b.age*22)*DT*9
     if(b.kind==='tank'&&b.hits>=3&&b.age>=2.8&&b.impact>=26){b.fuse=0;b.impactBurst=true;return}
     if(b.bounceCD>0)return
     for(const q of this.props){if(!q.alive)continue;const d=Math.hypot(q.x-b.pos.x,q.z-b.pos.z),k=q.def.prefab
@@ -291,9 +282,7 @@ export class Match extends SimulationWorld {
   protected onContact(p:Player,b:Ball,shot:Shot,crit:boolean){
     if(this.arena.mode==='hot'&&!this.curfew&&!b.mini&&b.hits<=2)b.fuse=Math.max(b.fuse,b.hits===1?3.2:2.0)
     if(shot==='swing'&&p.swingPower>=1.2){const to=this.closestOpponent(p,b);if(to){const x=to.x-b.pos.x,z=to.z-b.pos.z,d=Math.hypot(x,z)||1,speed=clamp(b.speed,26,165),time=d/speed;b.vel.set(x/time,clamp((to.y+1.2-b.pos.y+6.5*time*time)/time,-11,12),z/time);b.spin=0;b.flickTo=to.id;b.flickTTL=clamp(time+.22,.24,1.4);p.yaw=Math.atan2(x,z);this.emit('flick',b.pos.x,b.pos.y,b.pos.z,p.id,to.id,'Charged flick')}}
-    this.topRally=Math.max(this.topRally,b.hits);if(p.power<=0)p.clout=clamp(p.clout+(roster[p.seat.char].stats[3]-6)*.009,0,1)
-    if(p.power>0&&p.seat.char<3)b.heat=1.5
-    if(p.seat.gear===5&&crit&&shot==='swing'){b.heat=1.7;this.emit('meteor',b.pos.x,b.pos.y,b.pos.z,p.id,174)}
+    this.topRally=Math.max(this.topRally,b.hits)
     if(b.kind==='casserole'&&!b.mini&&shot==='swing'&&(crit||p.swingPower>.32)){
       b.mini=true;for(const sign of [-1,1]){const child=this.spawn('casserole',b.pos.x,b.pos.y,b.pos.z,b.vel.x+sign*6,b.vel.y+2,b.vel.z-sign*3,Math.max(.5,b.fuse*.8));if(child){child.rallyId=b.rallyId;child.fuseCredit=b.fuseCredit;child.owner=p.id;child.mini=true;child.hits=b.hits;child.lock=.24}}
     }
@@ -301,7 +290,7 @@ export class Match extends SimulationWorld {
   protected demolish(prop:Property,owner:number){
     if(!prop.alive||!prop.def.destructible)return
     prop.alive=false;this.destroyed++;if(prop.body){this.physics.removeBody(prop.body);prop.body=null}
-    const fine=prop.def.fineValue??200,p=this.players[owner];if(p){p.stat.damage+=fine;if(p.power<=0)p.clout=clamp(p.clout+.07,0,1)}
+    const fine=prop.def.fineValue??200,p=this.players[owner];if(p)p.stat.damage+=fine
     this.emit('property',prop.x,prop.y+1,prop.z,owner,fine,prop.def.prefab)
     if(prop.def.chainExplosion){this.emit('chain',prop.x,.7,prop.z,owner,6);for(const other of this.props)if(other.alive&&Math.hypot(prop.x-other.x,prop.z-other.z)<6)this.demolish(other,owner)}
   }

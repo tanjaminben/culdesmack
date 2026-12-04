@@ -1,11 +1,11 @@
 import { clamp } from './sim/types'
-export const ACTIONS=['up','down','left','right','aimUp','aimDown','aimLeft','aimRight','swing','bunt','dash','jump','special','pause'] as const
+export const ACTIONS=['up','down','left','right','aimUp','aimDown','aimLeft','aimRight','swing','bunt','dash','pause'] as const
 export type Action=typeof ACTIONS[number]
 export type Binding=Record<Action,string>
 export const defaultKeys:Binding[]=[
- {up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',aimUp:'KeyT',aimDown:'KeyG',aimLeft:'KeyF',aimRight:'KeyH',swing:'KeyJ',bunt:'KeyK',dash:'KeyI',jump:'KeyU',special:'KeyO',pause:'Escape'},
- {up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',aimUp:'Numpad8',aimDown:'Numpad5',aimLeft:'Numpad4',aimRight:'Numpad6',swing:'Enter',bunt:'Slash',dash:'ShiftRight',jump:'Comma',special:'Quote',pause:'Backspace'}]
-export const defaultPad:Binding={up:'a1-',down:'a1+',left:'a0-',right:'a0+',aimUp:'a3-',aimDown:'a3+',aimLeft:'a2-',aimRight:'a2+',swing:'b0',bunt:'b1',dash:'b7',jump:'b4',special:'b3',pause:'b9'}
+ {up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',aimUp:'KeyT',aimDown:'KeyG',aimLeft:'KeyF',aimRight:'KeyH',swing:'KeyJ',bunt:'KeyK',dash:'KeyI',pause:'Escape'},
+ {up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',aimUp:'Numpad8',aimDown:'Numpad5',aimLeft:'Numpad4',aimRight:'Numpad6',swing:'Enter',bunt:'Slash',dash:'ShiftRight',pause:'Backspace'}]
+export const defaultPad:Binding={up:'a1-',down:'a1+',left:'a0-',right:'a0+',aimUp:'a3-',aimDown:'a3+',aimLeft:'a2-',aimRight:'a2+',swing:'b0',bunt:'b1',dash:'b7',pause:'b9'}
 export const KEY='ncsaa.cul-de-smack.v1'
 export interface Saved {guided:boolean;learned:boolean;master:number;music:number;sfx:number;shake:number;subs:boolean;tts:boolean;split:boolean;keys:Binding[];pads:Binding[];wallet:number;upgrades:number[];unlocks:number;rounds:number;season:number;flags:number;bestYards:number;bestCombo:number;wins:number}
 export function defaults():Saved{return {guided:true,learned:false,master:.73,music:.43,sfx:.84,shake:.6,subs:true,tts:false,split:false,keys:defaultKeys.map(k=>({...k})),pads:Array.from({length:4},()=>({...defaultPad})),wallet:0,upgrades:[0,0,0,0],unlocks:1,rounds:0,season:0,flags:0,bestYards:0,bestCombo:0,wins:0}}

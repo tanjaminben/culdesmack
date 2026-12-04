@@ -3,7 +3,7 @@
 // 'rally' is the shipped look. 'classic' is the pre-polish baseline, kept for matched before-and-after frames (?cue=classic).
 import * as T from 'three'
 import { COLORS } from './cast'
-import { FEEL, type Ball, type Player, type SimulationWorld } from '../sim/SimulationWorld'
+import { FEEL, reach as reachOf, type Ball, type Player, type SimulationWorld } from '../sim/SimulationWorld'
 
 export type CueStyle='classic'|'rally'
 /** What a player's tag should say: the potato is theirs, a press connects now, they hit last, or the next serve is theirs. */
@@ -33,7 +33,6 @@ export function arrival(p:Player,b:Ball){
  if(t<-.035||t>1.45||Math.hypot(x-b.vel.x*t,z-b.vel.z*t)>2.85)return Infinity
  return b.pos.y+b.vel.y*t-6.5*t*t<=p.y+3.25?t:Infinity
 }
-const reachOf=(p:Player)=>FEEL.reach*(p.bigSwing>0?1.55:1)*(p.zoned>0?.65:1)
 /** The simulation's blast radius for this payload. */
 export const blastRadius=(b:Ball)=>(b.kind==='pot'||b.kind==='tank'?11:FEEL.radius)*(b.mini?.55:1)*(b.heat>1.1?1.4:1)
 

@@ -130,7 +130,7 @@ export class Field {
     return
   }
   const boom=e.type==='blast'||e.type==='chain',hit=['crit','hit','bunt','launch','target','bounce'].includes(e.type)
-  if(!boom&&!hit&&e.type!=='property'&&e.type!=='special'&&e.type!=='decoy')return
+  if(!boom&&!hit&&e.type!=='property')return
   this.shake=Math.max(this.shake,boom?.77:e.type==='crit'?.52:.19);this.flash=Math.max(this.flash,boom?.8:hit?.35:0)
   if(boom){for(const panel of this.perimeter){if(panel.broken)continue;const p=panel.batch.places[panel.index];if(Math.hypot(p.x-e.x,p.z-e.z)<e.value){panel.broken=true;panel.batch.set(panel.index,p.x,p.y-1.05,p.z,p.yaw??0,.88)}}this.duck=.65;obj.position.set(e.x,.035,e.z);obj.rotation.set(-Math.PI/2,0,0);obj.scale.set(e.value*1.48,e.value*1.48,1);obj.updateMatrix();this.scars.setMatrixAt(this.scarHead++%24,obj.matrix);this.scars.count=Math.min(24,this.scarHead);this.scars.instanceMatrix.needsUpdate=true}
   const count=boom?44:hit?14:18

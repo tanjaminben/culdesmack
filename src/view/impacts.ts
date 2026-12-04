@@ -19,7 +19,7 @@ export class Impacts {
  /** One quick expanding ring, for contact that is not a blast. */
  ring(x:number,y:number,z:number,radius:number){const r=this.ringSlots[this.ringHead++%25];r.x=x;r.z=z;r.y=y;r.r=radius;r.age=0;r.duration=.3;r.heat=false}
  reset(){for(const r of this.ringSlots)r.age=2;for(const p of this.flames)p.age=2;for(const s of this.boards){s.life=0;s.body.sleep()}this.rings.count=this.fire.count=this.wood.count=0}
- event(e:GameEvent){const boom=e.type==='blast'||e.type==='chain',critical=e.type==='crit'||e.type==='meteor'
+ event(e:GameEvent){const boom=e.type==='blast'||e.type==='chain',critical=e.type==='crit'
   if(boom||critical){const count=boom?3:1;for(let i=0;i<count;i++){const r=this.ringSlots[this.ringHead++%25];r.x=e.x;r.z=e.z;r.y=boom?.12+i*.1:e.y;r.r=boom?Math.max(3,e.value)*(.68+i*.17):2.7;r.age=-i*.062;r.duration=boom?.65:.35;r.heat=boom}
    if(boom)for(let i=0;i<11;i++){const p=this.flames[this.head++%40],rad=(i%3)*.48;p.x=e.x+Math.cos(i*2.39)*rad;p.z=e.z+Math.sin(i*2.39)*rad;p.y=e.y+Math.floor(i/3)*.37;p.age=-(i%3)*.032;p.duration=.32+i%4*.085;p.s=1.25+i%3*.38}}
   if(e.type==='property'||boom)for(let i=0;i<(boom?6:5);i++){const s=this.boards[this.boardHead++%25],b=s.body,a=i*2.399+e.serial;s.life=2;b.position.set(e.x,e.y+.24,e.z);b.velocity.set(Math.cos(a)*(3+i),3.6+i*.65,Math.sin(a)*(3+i));b.angularVelocity.set(i+2,3-i,4);b.quaternion.setFromEuler(a,0,.2);b.aabbNeedsUpdate=true;b.wakeUp()}
